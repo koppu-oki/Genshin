@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>正在啟動《原神》...</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #f4f6f9;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #fff;
+      padding: 32px 24px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      max-width: 400px;
+      width: 100%;
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 12px;
+      color: #1a1a1a;
+    }
+    p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin: 0 0 24px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 0;
+      background-color: #3b82f6;
+      color: #ffffff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      box-sizing: border-box;
+      margin-bottom: 12px;
+    }
+    .btn-secondary {
+      background-color: #e5e7eb;
+      color: #374151;
+      font-size: 14px;
+      padding: 10px 0;
+    }
+    .notice {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+      font-size: 13px;
+      color: #888;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>正在為你啟動《原神》</h1>
+    <p>若系統跳出「在《原神》中打開」提示，<br>請點擊<strong>「打開」</strong>即可直接進入遊戲。</p>
+
+    <!-- 手動觸發按鈕 -->
+    <a id="launchBtn" class="btn" href="genshin://">立即啟動《原神》</a>
+
+    <!-- 商店下載備案按鈕（JS 會自動依系統切換連結） -->
+    <a id="storeBtn" class="btn btn-secondary" href="https://hoyoverse.com" target="_blank">尚未安裝？前往下載《原神》</a>
+
+    <div class="notice">
+      <strong>💡 沒跳出提示怎麼辦？</strong><br>
+      1. 若你是從 Threads、IG 或 LINE 內開啟，請點右上角「⋯」選擇<strong>「以預設瀏覽器（Safari / Chrome）開啟」</strong>。<br>
+      2. 請確認手機已安裝國際服版本《原神》。
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // 國際服（台港澳/亞服）協議；若要給陸服玩家使用，請改為 "yuanshengame://"
+      var gameScheme = "genshin://";
+
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+      var storeBtn = document.getElementById("storeBtn");
+
+      // 依據裝置系統自動替換下載商店連結
+      if (/iPad|iPhone|iPod/.test(ua) && !window.MSStream) {
+        storeBtn.href = "https://apple.com";
+        storeBtn.textContent = "前往 App Store 下載《原神》";
+      } else if (/android/i.test(ua)) {
+        storeBtn.href = "https://google.com";
+        storeBtn.textContent = "前往 Google Play 下載《原神》";
+      }
+
+      // 網頁載入後自動嘗試喚起遊戲
+      window.onload = function () {
+        setTimeout(function () {
+          window.location.href = gameScheme;
+        }, 300);
+      };
+    })();
+  </script>
+
+</body>
+</html>
